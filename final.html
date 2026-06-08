@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>TAP UP</title>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+*{ margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+body{ width: 100vw; height: 100dvh; overflow: hidden; font-family: 'Gaegu', 'Apple SD Gothic Neo', sans-serif; background: #f5f0e3; }
+.screen{ width: 100%; height: 100%; display: none; position: relative; flex-direction: column; align-items: center; justify-content: space-between; padding: 40px 20px; }
+.screen.active{ display: flex; }
+.logo{ text-align: center; font-size: 44px; font-weight: bold; color: #bca48d; line-height: 0.9; margin-top: 10px; flex-shrink: 0; }
+#screen1{ background: repeating-linear-gradient(to bottom, #f5f0e3 0px, #f5f0e3 38px, #cfc6b8 40px); }
+.start-text{ text-align: center; color: #4a2500; font-size: 32px; line-height: 1.4; margin-top: 40px; word-break: keep-all; }
+.postbox-wrap { flex: 1; display: flex; align-items: center; justify-content: center; width: 100%; }
+.postbox{ width: 220px; max-height: 40dvh; object-fit: contain; }
+.start-btn{ width: 90%; max-width: 400px; height: 75px; border: none; border-radius: 25px; background: #9a7f69; color: white; font-size: 32px; font-family: inherit; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+#screen2{ background: repeating-linear-gradient(to bottom, #f5f0e3 0px, #f5f0e3 38px, #cfc6b8 40px); justify-content: flex-start; }
+.story-header { width: 100%; display: flex; justify-content: center; align-items: center; margin-bottom: 25px; }
+.story-card{ width: 100%; background: rgba(255,255,255,0.85); border-radius: 25px; padding: 25px 20px; text-align: center; line-height: 1.5; font-size: 20px; overflow-y: auto; max-height: 52dvh; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+.story-card p{ margin-bottom: 20px; }
+.story-card p:last-child{ margin-bottom: 0; }
+.name-area{ width: 100%; margin-top: auto; margin-bottom: 10px; display: flex; gap: 12px; align-items: center; }
+.name-input{ flex: 1; height: 70px; border: none; border-radius: 20px; background: #9a7f69; color: white; padding: 0 20px; font-size: 22px; font-family: inherit; outline: none; }
+.name-input::placeholder{ color: rgba(255,255,255,0.7); }
+.letter-btn{ width: 70px; height: 70px; border: none; background: none; cursor: pointer; flex-shrink: 0; }
+.letter-btn img{ width: 100%; height: 100%; object-fit: contain; }
+#screen3{ background: #c7d9a5; justify-content: center; }
+#screen3::before{ content: ""; position: absolute; inset: 0; background-image: radial-gradient(#f7f0dc 3px, transparent 3px); background-size: 60px 60px; z-index: 0; }
+.loading-wrap{ position: relative; z-index: 1; text-align: center; }
+.run-img{ width: 240px; height: auto; }
+.loading-text{ margin-top: 20px; font-size: 36px; color: #4a2500; }
+.loader{ margin: 30px auto 0; width: 60px; height: 60px; border: 6px solid rgba(255,255,255,0.4); border-top: 6px solid #4a2500; border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin{ to { transform: rotate(360deg); } }
+#screen4{ background: #f3efe4; padding: 0; }
+.paper-top{ width: 100%; height: 60px; background: #8ea26e; }
+.screen4-contents { width: 100%; flex: 1; position: relative; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+.star{ position: absolute; top: 10px; left: 25px; font-size: 60px; color: #9daa85; }
+.card{ width: 100%; background: #fff; border-radius: 25px; margin-top: 60px; padding: 40px 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+.username{ font-size: 40px; font-weight: bold; margin-bottom: 20px; color: #333; }
+.subtext{ color: #777; font-size: 20px; margin-bottom: 40px; word-break: keep-all; }
+.mission{ font-size: 34px; line-height: 1.4; font-weight: bold; color: #222; word-break: keep-all; }
+.final-turtle{ position: absolute; width: 140px; right: 20px; bottom: 30px; }
+</style>
+</head>
+<body>
+
+<div id="screen1" class="screen active">
+    <div class="logo">TAP<br>UP!</div>
+    <div class="start-text">우체통에 편지가 도착했어요!<br>오늘의 미션 받고 러닝 시작해 볼까요?</div>
+    <div class="postbox-wrap">
+        <img src="https://i.ibb.co/gF6Fz6Ks/post.png" class="postbox" alt="우체통 거북">
+    </div>
+    <button class="start-btn" onclick="goScreen(2)">시작하기</button>
+</div>
+
+<div id="screen2" class="screen">
+    <div class="story-header">
+        <div class="logo" style="margin: 0;">TAP<br>UP!</div>
+    </div>
+    <div class="story-card">
+        <p>저는 항상 다른 동물들보다 느렸고,<br>누군가는 그런 저를 보고 답답하다고 말했을지도 몰라요.</p>
+        <p>하지만 저는 남들보다 빠르게 도착하는 대신,<br>매일 한 걸음씩 앞으로 가는 법을 알아요.</p>
+        <p>뛰고 싶지만 시작이 어려운 날,<br>기록에 지쳐 달리기가 버거운 날,<br>잘 하고 싶어서 오히려 멈춰버린 날.</p>
+        <p>저는 그런 날, 당신의 곁에서<br>하루에 한 번씩이라도 짧은 응원을 건네고 싶어요!</p>
+        <p>특별한 사이가 되기 위해<br>당신의 이름을 알려주시겠어요?</p>
+    </div>
+    <div class="name-area">
+        <input id="userName" class="name-input" placeholder="당신의 이름을 알려주세요">
+        <button class="letter-btn" onclick="startLoading()">
+            <img src="https://i.ibb.co/TqW6r3pJ/letter.png" alt="편지 전송">
+        </button>
+    </div>
+</div>
+
+<div id="screen3" class="screen">
+    <div class="logo">TAP<br>UP!</div>
+    <div class="loading-wrap">
+        <img src="https://i.ibb.co/4gRLN60T/run.png" class="run-img" alt="달리는 거북이">
+        <div class="loading-text">미션 생성 중...</div>
+        <div class="loader"></div>
+    </div>
+</div>
+
+<div id="screen4" class="screen">
+    <div class="paper-top"></div>
+    <div class="screen4-contents">
+        <div class="logo" style="color:#59694b; margin-bottom: 20px;">TAP<br>UP!</div>
+        <div class="star">★</div>
+        <div class="card">
+            <div id="finalName" class="username">○○에게</div>
+            <div class="subtext">오늘의 한 걸음을 특별하게 만들어 줄<br>작은 미션을 준비했어요.</div>
+            <div class="mission">러닝 중 만난 고양이를<br>사진으로 남겨보세요!</div>
+        </div>
+        <img src="https://i.ibb.co/4gRLN60T/run.png" class="final-turtle" alt="완료 거북이">
+    </div>
+</div>
+
+<script>
+function goScreen(num){
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen'+num).classList.add('active');
+}
+function startLoading(){
+    const name = document.getElementById('userName').value.trim();
+    if(name === ""){ alert("이름을 입력해주세요!"); return; }
+    document.getElementById('finalName').innerText = name + "에게";
+    goScreen(3);
+    setTimeout(() => { goScreen(4); }, 3000);
+}
+</script>
+</body>
+</html>
